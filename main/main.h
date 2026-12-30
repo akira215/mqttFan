@@ -1,0 +1,50 @@
+#pragma once
+
+#include "mqttClient.h"
+#include "thread.h"
+#include "deviceDatas.h"
+#include "cppgpio.h" 
+
+#include <string>
+
+#include "cc1101.h"
+#include "casafan.h"
+
+
+
+// Main class used for testing only
+class Main final
+{
+
+public:
+    Main();
+
+    void setupThread(void);
+
+    void run(void);
+    void setup(void);
+    void onMqttConnection(bool connected, int res);
+    void onMqttData(int msg_id, const std::string& topic, const std::string& data);
+    void threadEvent(esp_openthread_event_t event_id);
+
+    void onCasaFanChange();
+
+private:
+    MqttClient*     _mqtt = nullptr;
+    Thread*         _thread = nullptr;
+    Cc1101*         _com   = nullptr;
+    Casafan*        _fan   = nullptr;
+    static GpioOutput   _led;
+   
+    static DeviceDatas _deviceDatas;  // data structure for all the device datas
+
+    struct MqttMessage {
+        std::string topic;
+        std::string payload;
+        int qos = 0;
+        int retain = 0;
+    }; // to send message to mqtt broker
+    
+    std::array<MqttMessage, DeviceDatas::kCount> _messages {};
+
+}; // Main Class 

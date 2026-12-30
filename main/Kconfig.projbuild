@@ -1,0 +1,13 @@
+menu "Project Settings"
+    
+    orsource "$IDF_PATH/examples/common_components/env_caps/$IDF_TARGET/Kconfig.env_caps"
+
+    rsource "./../components/thread/Kconfig.thread"
+    rsource "./../components/mqttClient/Kconfig.mqtt"
+    rsource "./../components/cc1101/Kconfig.cc1101"
+    rsource "./Kconfig.main"
+
+    comment "Module Debugging"
+
+    
+endmenu

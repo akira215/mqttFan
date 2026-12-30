@@ -1,0 +1,40 @@
+menu "General"
+    config PIN_LED
+        int "LED connected to ESP32"
+        range 0 30
+        default 11
+        help
+            GPIO connected to the Onboard LED. High is on.
+endmenu
+
+menu "MQTT Topics"
+    config TOPIC_BASE
+        string "Base mqtt topic for all the datas"
+        default "LivingRoomFan/"
+        help
+            Enter the topic including last slash
+
+endmenu
+
+
+menu "CasaFan"
+
+    config CASFAN_ADDRESS
+        hex "CasaFan 15-bit fan address"
+        range 0x0000 0x7FFF
+        default 0x37B9
+        help
+            Address of the fan, 6 characters '0'/'1' in the order the recognizer
+            prints it: copy it straight out of the "Recognized CasaFan frame -
+            address: ..." log line. The Casafan class starts in read only mode
+            with no address; this value is only used by the boot test transmit
+            hook, and later by the MQTT fan entity.
+
+    config CASFAN_FRAME_REPEAT
+        int "Number of frames sent per button press"
+        range 1 6
+        default 4
+        help
+            A real remote sends 6, but 6 = 384 timings, the RMT TX limit
+    
+endmenu
