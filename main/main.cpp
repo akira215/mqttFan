@@ -13,10 +13,10 @@
 static const char *TAG = "MainApp";
 
 GpioOutput Main::_led { (gpio_num_t)CONFIG_PIN_LED };
+DeviceDatas Main::_deviceDatas{};
 
 Main App;
 
-DeviceDatas Main::_deviceDatas{};
 
 Main::Main()
 {
@@ -68,7 +68,7 @@ void  Main::threadEvent(esp_openthread_event_t eventId)
         }
 
         // Transmit ipv6 QoS = 2, retain = true
-        _mqtt->sendData(std::string(CONFIG_TOPIC_BASE) + "status/ipv6", 
+        _mqtt->enqueueData(std::string(CONFIG_TOPIC_BASE) + "status/ipv6", 
                     _thread->getIpv6(), 2, 1);
 
     } else if (eventId == OPENTHREAD_EVENT_SET_DNS_SERVER) {
@@ -153,7 +153,7 @@ void Main::run(void)
 
     // Send all data to mqtt
     for (size_t i = 0; i < count; ++i) {
-        _mqtt->sendData(std::string(CONFIG_TOPIC_BASE) + _messages[i].topic, 
+        _mqtt->enqueueData(std::string(CONFIG_TOPIC_BASE) + _messages[i].topic, 
                     _messages[i].payload, _messages[i].qos, _messages[i].retain);
     }
     _led.off();
